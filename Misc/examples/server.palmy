@@ -1,0 +1,37 @@
+# PalmyLang backend server — run: palmy run Misc/examples/server.palmy
+# Then open http://127.0.0.1:8787  (try /api/trucks and /api/trucks/F-150)
+
+trucks = [
+    {"name": "F-150", "price": 42000},
+    {"name": "Ram 1500", "price": 41000},
+    {"name": "Silverado", "price": 43000},
+]
+
+@get("/")
+def home(req):
+    return json({"message": "Hello from PalmyLang", "language": "PalmyLang 1.0.0"})
+
+@get("/api/trucks")
+def list_trucks(req):
+    return json({"trucks": trucks, "count": len(trucks)})
+
+@get("/api/trucks/:name")
+def one_truck(req):
+    for truck in trucks:
+        if truck["name"] == req["params"]["name"]:
+            return json(truck)
+    return json({"error": "Truck not found"}, 404)
+
+@post("/api/trucks")
+def add_truck(req):
+    data = req["json"]
+    if data == None or "name" not in data:
+        return json({"error": "Send JSON like {\"name\": \"Tundra\", \"price\": 45000}"}, 400)
+    trucks.append(data)
+    return json({"added": data, "count": len(trucks)}, 201)
+
+@get("/hello/:name")
+def hello(req):
+    return f"<h1>Hello, {req['params']['name']}!</h1><p>Served by PalmyLang.</p>"
+
+serve(8787)

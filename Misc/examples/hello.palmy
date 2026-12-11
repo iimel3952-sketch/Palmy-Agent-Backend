@@ -1,0 +1,26 @@
+# Hello from PalmyLang — a Python-like backend language by Palmy Flask
+import math
+from helpers import greet, total_price
+
+name = "Ji"
+trucks = ["F-150", "Ram 1500", "Silverado"]
+prices = {"F-150": 42000, "Ram 1500": 41000, "Silverado": 43000}
+
+print(greet(name))
+print(f"Trucks: {len(trucks)}")
+
+for truck in trucks:
+    print(f"- {truck}: ${prices[truck]}")
+
+total = total_price([42000, 41000, 43000])
+print(f"Total: ${total}")
+print(f"Average: ${round(total / len(trucks), 2)}")
+print(f"Square root of 144 is {math.sqrt(144)}")
+
+def countdown(n):
+    while n > 0:
+        print(n)
+        n -= 1
+    print("Go!")
+
+countdown(3)
