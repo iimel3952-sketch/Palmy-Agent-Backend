@@ -1,0 +1,3 @@
+# Example Lib module - import with a path next to your program, or copy as a starter.
+def truck_line(name, price):
+    return f"- {name}: ${price}"
