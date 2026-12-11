@@ -1,0 +1,114 @@
+{
+  "activationEvents": [
+    "onLanguage:palmylang",
+    "onCommand:palmylang.runFile",
+    "onCommand:palmylang.checkFile"
+  ],
+  "bugs": {
+    "url": "https://github.com/iimel3952-sketch/Palmy-Agent-Backend/issues"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "palmylang.runFile",
+        "icon": "$(play)",
+        "title": "PalmyLang: Run File"
+      },
+      {
+        "command": "palmylang.checkFile",
+        "icon": "$(check)",
+        "title": "PalmyLang: Check File"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "palmylang.commandPath": {
+          "default": "",
+          "description": "Path to the palmy command. Leave empty to auto-detect: workspace Programs/palmy.js or bin/palmy.js (run with Node), otherwise 'palmy' on your PATH.",
+          "type": "string"
+        }
+      },
+      "title": "PalmyLang"
+    },
+    "grammars": [
+      {
+        "language": "palmylang",
+        "path": "./syntaxes/palmy.tmLanguage.json",
+        "scopeName": "source.palmy"
+      }
+    ],
+    "languages": [
+      {
+        "aliases": [
+          "PalmyLang",
+          "palmy"
+        ],
+        "configuration": "./language-configuration.json",
+        "extensions": [
+          ".palmy"
+        ],
+        "icon": {
+          "dark": "./images/icon.png",
+          "light": "./images/icon.png"
+        },
+        "id": "palmylang"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "palmylang.runFile",
+          "group": "navigation",
+          "when": "resourceExtname == .palmy"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "palmylang.runFile",
+          "group": "navigation",
+          "when": "resourceExtname == .palmy"
+        },
+        {
+          "command": "palmylang.checkFile",
+          "group": "navigation",
+          "when": "resourceExtname == .palmy"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "palmylang",
+        "path": "./snippets/palmy.json"
+      }
+    ]
+  },
+  "description": "Syntax highlighting, snippets, and Run/Check commands for PalmyLang (.palmy) \u2014 Palmy Flask's Python-like backend programming language.",
+  "displayName": "PalmyLang",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "homepage": "https://github.com/iimel3952-sketch/Palmy-Agent-Backend/tree/main/vscode-extension",
+  "icon": "images/icon.png",
+  "keywords": [
+    "palmylang",
+    "palmy",
+    "backend",
+    "palmy flask"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./extension.js",
+  "name": "palmylang",
+  "publisher": "palmy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iimel3952-sketch/Palmy-Agent-Backend.git"
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository"
+  },
+  "version": "1.1.0"
+}
