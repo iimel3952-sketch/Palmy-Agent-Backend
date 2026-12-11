@@ -1,0 +1,12 @@
+# PalmyLang backend — index.palmy
+# Backend for website / app / video game
+
+get("/", def(req):
+    return json({"app": "Palmy Agent", "language": "PalmyLang", "status": "ok"})
+)
+
+get("/api/trucks", def(req):
+    return json({"trucks": ["F-150", "Ram 1500", "Silverado 1500"]})
+)
+
+serve(8787)
