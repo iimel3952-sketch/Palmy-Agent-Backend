@@ -1,0 +1,20 @@
+#!/bin/sh
+# PalmyLang configure - original, adapted for a Node.js/TypeScript interpreter.
+# Checks the runtime and writes .palmy-config.json + Makefile from Makefile.in.
+set -eu
+cd "$(dirname "$0")"
+PREFIX="${PREFIX:-$HOME/.local}"
+for arg in "$@"; do
+  case "$arg" in
+    --prefix=*) PREFIX="${arg#--prefix=}" ;;
+    --help) echo "Usage: ./configure [--prefix=DIR]"; exit 0 ;;
+    *) echo "Unknown option: $arg (try --help)"; exit 2 ;;
+  esac
+done
+command -v node >/dev/null 2>&1 || { echo "error: Node.js 18+ is required"; exit 1; }
+NODE_MAJOR=$(node -p "process.versions.node.split('.')[0]")
+[ "$NODE_MAJOR" -ge 18 ] || { echo "error: Node.js 18+ is required, found $(node --version)"; exit 1; }
+printf '{\n  "prefix": "%s",\n  "node": "%s"\n}\n' "$PREFIX" "$(node --version)" > .palmy-config.json
+sed "s|@PREFIX@|$PREFIX|g" Makefile.in > Makefile
+echo "PalmyLang configured: node $(node --version), prefix $PREFIX"
+echo "Next: npm install && make && make test"

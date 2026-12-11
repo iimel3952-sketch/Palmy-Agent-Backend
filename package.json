@@ -1,1 +1,27 @@
-{"bin":{"palmy":"bin/palmy.js"},"description":"PalmyLang — a Python-like backend programming language (.palmy files) with a TypeScript/Node interpreter and built-in HTTP server","devDependencies":{"@types/node":"^22.0.0","typescript":"^5.7.0"},"engines":{"node":">=18"},"license":"SEE LICENSE.md","main":"dist/index.js","name":"palmylang","private":true,"scripts":{"build":"tsc -p tsconfig.json","example":"npm run build && node bin/palmy.js run examples/hello.palmy","server":"npm run build && node bin/palmy.js run examples/server.palmy","test":"npm run build && node --test test/palmy.test.mjs","typecheck":"tsc --noEmit -p tsconfig.json"},"type":"module","types":"dist/index.d.ts","version":"1.0.0"}
+{
+  "name": "palmylang",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PalmyLang - a Python-like backend programming language (.palmy files) with a TypeScript/Node interpreter and built-in HTTP server. CPython-style repository layout; original code, no CPython code.",
+  "bin": {
+    "palmy": "Programs/palmy.js"
+  },
+  "main": "build/Palmy/index.js",
+  "types": "build/Palmy/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test Lib/test/palmy.test.mjs",
+    "example": "npm run build && node Programs/palmy.js run Misc/examples/hello.palmy",
+    "server": "npm run build && node Programs/palmy.js run Misc/examples/server.palmy"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
