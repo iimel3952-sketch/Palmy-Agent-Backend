@@ -1,0 +1,10 @@
+# PalmyLang test
+print("Hello from PalmyLang")
+
+def add(a, b):
+    return a + b
+
+print(add(2, 3))
+
+for i in range(3):
+    print(i)
